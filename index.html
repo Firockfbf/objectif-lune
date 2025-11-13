@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>L'Objectif Lune — Bar à cocktails, Paris Bastille</title>
+  <meta name="description" content="L'Objectif Lune, bar à cocktails & bières à Bastille. Happy hour, ambiance chaleureuse & LGBTQ+ friendly. Réservations de groupes et événements à Paris 11.">
+  <style>
+    :root {
+      --bg: #050714;
+      --bg-alt: #0b0f23;
+      --accent: #f4c430;
+      --accent-soft: rgba(244,196,48,0.12);
+      --text: #f5f5f7;
+      --muted: #a3a7c2;
+      --danger: #ff4b81;
+      --radius-lg: 18px;
+      --radius-xl: 26px;
+      --shadow-soft: 0 18px 45px rgba(0,0,0,0.55);
+      --max-width: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      background: radial-gradient(circle at top, #141a3a 0, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(5,7,20,0.95), rgba(5,7,20,0.6));
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .nav {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #ffeea8 0, #f4c430 40%, #ff5c9c 75%, #4b1b82 100%);
+      box-shadow: 0 0 18px rgba(244,196,48,0.6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-icon::after {
+      content: "";
+      position: absolute;
+      inset: 18% 12%;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.35);
+      border-top-color: transparent;
+      border-right-color: transparent;
+      transform: rotate(-25deg);
+    }
+
+    .logo-text-main {
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+    }
+
+    .logo-text-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .nav-links a {
+      padding: 0.45rem 0.75rem;
+      border-radius: 999px;
+      color: var(--muted);
+      transition: color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(244,196,48,0.12);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta {
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), #ff7d4a);
+      color: #080612;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 0 22px rgba(244,196,48,0.5);
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 28px rgba(244,196,48,0.7);
+    }
+
+    /* HERO */
+
+    .hero {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 2.75rem 1.25rem 2.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2.3rem;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4vw, 2.7rem);
+      line-height: 1.15;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 36rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--muted);
+      background: rgba(9, 13, 36, 0.9);
+    }
+
+    .tag--accent {
+      border-color: rgba(244,196,48,0.6);
+      background: radial-gradient(circle at top left, rgba(244,196,48,0.24), rgba(9,13,36,0.95));
+      color: var(--text);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      padding: 0.75rem 1.3rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #ff7d4a);
+      color: #080612;
+      box-shadow: 0 0 30px rgba(244,196,48,0.6);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 36px rgba(244,196,48,0.8);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.06);
+    }
+
+    .hero-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-note strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .hero-media {
+      position: relative;
+    }
+
+    .hero-card {
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at top, #262c65 0, var(--bg-alt) 40%, #060715 100%);
+      padding: 1rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-inner {
+      border-radius: calc(var(--radius-xl) - 8px);
+      border: 1px solid rgba(255,255,255,0.05);
+      padding: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-gradient-orbit {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(244,196,48,0.2), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(255,75,129,0.18), transparent 55%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .moon {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #fff4d4 0, #f4c430 35%, #c47d2d 75%, #5b2b15 100%);
+      box-shadow:
+        0 0 40px rgba(244,196,48,0.8),
+        0 0 90px rgba(255,75,129,0.4);
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+
+    .moon::before,
+    .moon::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.18);
+      filter: blur(1px);
+    }
+
+    .moon::before {
+      width: 30px;
+      height: 30px;
+      top: 26%;
+      left: 18%;
+    }
+
+    .moon::after {
+      width: 18px;
+      height: 18px;
+      bottom: 22%;
+      right: 20%;
+    }
+
+    .hero-bar-info {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hero-bar-info h2 {
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.8rem;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(8,10,30,0.9);
+      border: 1px solid rgba(255,255,255,0.07);
+      color: var(--muted);
+    }
+
+    .badge--pink {
+      border-color: rgba(255,75,129,0.7);
+      color: #ffd1e3;
+      background: rgba(255,75,129,0.12);
+    }
+
+    .hero-pill {
+      position: absolute;
+      right: 8%;
+      top: 10%;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(5,7,20,0.8);
+      border: 1px solid rgba(244,196,48,0.7);
+      font-size: 0.75rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .hero-orbit {
+      position: absolute;
+      left: 6%;
+      bottom: -4%;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255,255,255,0.16);
+    }
+
+    main {
+      flex: 1;
+    }
+
+    section {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 34rem;
+      margin-bottom: 1.4rem;
+    }
+
+    /* About */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 1.75rem;
+      align-items: flex-start;
+    }
+
+    .card {
+      border-radius: var(--radius-lg);
+      background: rgba(8,10,28,0.88);
+      border: 1px solid rgba(255,255,255,0.05);
+      padding: 1.2rem 1.25rem;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+    }
+
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      margin-top: 1rem;
+    }
+
+    .info-block h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .info-block p {
+      font-size: 0.9rem;
+    }
+
+    .hours-list {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.1rem 0;
+      color: var(--muted);
+    }
+
+    .hours-day {
+      text-transform: capitalize;
+    }
+
+    .hours-open {
+      color: var(--text);
+    }
+
+    .highlight {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-top: 0.5rem;
+    }
+
+    /* Menu */
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .menu-section-title {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .menu-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .menu-item-main {
+      max-width: 70%;
+    }
+
+    .menu-item-name {
+      font-weight: 500;
+    }
+
+    .menu-item-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .menu-item-price {
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* Events */
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+
+    .event-pill {
+      font-size: 0.8rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .event-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .event-list li strong {
+      color: var(--text);
+    }
+
+    /* Contact */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 1.4rem;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.9rem;
+    }
+
+    .contact-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .contact-value a {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .map-placeholder {
+      margin-top: 0.75rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: 0.9rem;
+      background: rgba(9,13,36,0.9);
+      font-size: 0.8rem;
+      color: var(--muted);
+      border: 1px dashed rgba(255,255,255,0.08);
+    }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.05);
+      margin-top: 2rem;
+      background: #040612;
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.2rem 1.25rem 1.7rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .footer-inner a {
+      color: var(--muted);
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 2rem;
+      }
+
+      .hero-media {
+        order: -1;
+      }
+
+      .about-grid,
+      .menu-grid,
+      .events-grid,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        gap: 2rem;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero-title {
+        font-size: 1.9rem;
+      }
+
+      .hero-card {
+        padding: 0.8rem;
+      }
+
+      .hero-pill {
+        display: none;
+      }
+
+      .moon {
+        width: 110px;
+        height: 110px;
+      }
+
+      .menu-item {
+        flex-direction: column;
+      }
+
+      .menu-item-main {
+        max-width: 100%;
+      }
+
+      .hero-cta-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="nav">
+      <div class="logo">
+        <div class="logo-icon" aria-hidden="true"></div>
+        <div>
+          <div class="logo-text-main">L'Objectif Lune</div>
+          <div class="logo-text-sub">Bar à cocktails — Bastille, Paris</div>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#about">Le bar</a>
+        <a href="#menu">Carte</a>
+        <a href="#events">Événements</a>
+        <a href="#contact">Accès & contact</a>
+      </nav>
+      <a href="#contact" class="nav-cta">Réserver un événement</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <div class="hero-kicker">Paris 11 • Bastille</div>
+        <h1 id="hero-title" class="hero-title">
+          Votre quartier général pour <span>cocktails lunaires</span> & pintes bien fraîches.
+        </h1>
+        <p class="hero-subtitle">
+          L'Objectif Lune, c'est un bar à cocktails & bières à deux pas de Bastille : happy hour généreuse,
+          musique, ambiance chaleureuse et LGBTQ+ friendly, idéal pour vos débuts de soirée comme pour
+          finir la nuit entre ami·e·s.
+        </p>
+
+        <div class="hero-tags">
+          <span class="tag tag--accent">Happy hour jusqu'à tard</span>
+          <span class="tag">Cocktails maison</span>
+          <span class="tag">Bières pression</span>
+          <span class="tag">Privatisations & anniversaires</span>
+        </div>
+
+        <div class="hero-cta-row">
+          <a href="#contact" class="btn btn-primary">
+            Réserver un groupe
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="https://www.instagram.com/objectif_lune_paris/" target="_blank" rel="noreferrer" class="btn btn-ghost">
+            Voir l'ambiance sur Instagram
+          </a>
+        </div>
+        <p class="hero-note">
+          <strong>Adresse :</strong> 19 Rue de la Roquette, 75011 Paris — Métro Bastille.
+        </p>
+      </div>
+
+      <div class="hero-media" aria-hidden="true">
+        <div class="hero-card">
+          <div class="hero-card-inner">
+            <div class="hero-gradient-orbit"></div>
+            <div style="display:flex; gap:1.25rem; align-items:center; position:relative; z-index:1;">
+              <div>
+                <div class="moon"></div>
+                <div class="hero-bar-info">
+                  <h2>Ce soir à l'Objectif Lune</h2>
+                  <p>Happy hour sur les pintes & cocktails, jusqu'à 22h30*. Rendez-vous au bar pour décoller.</p>
+                  <div class="hero-badges">
+                    <span class="badge badge--pink">LGBTQ+ friendly</span>
+                    <span class="badge">Musique & bonne humeur</span>
+                    <span class="badge">Afterworks, anniversaires, EVJF</span>
+                  </div>
+                </div>
+              </div>
+              <div style="font-size:0.8rem; color:var(--muted); max-width:170px;">
+                <p><strong style="color:var(--text);">Quartier Bastille</strong><br>
+                  Petit bar, grande ambiance : discussions au comptoir, playlists qui montent, et une équipe prête
+                  à vous faire découvrir ses créations.
+                </p>
+                <p style="margin-top:0.6rem; font-size:0.78rem; opacity:0.9;">
+                  *Horaires & offres susceptibles d'évoluer, consultez nos réseaux pour les infos à jour.
+                </p>
+              </div>
+            </div>
+
+            <div class="hero-pill">
+              <span>🌕</span>
+              <span>Décollage dès 18h</span>
+            </div>
+            <div class="hero-orbit"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="section-kicker">Le bar</div>
+      <h2 id="about-title" class="section-title">Objectif : une bonne soirée, sans prise de tête.</h2>
+      <p class="section-subtitle">
+        L'Objectif Lune est un bar à cocktails & bières du 11ᵉ arrondissement, à deux minutes de la place de la Bastille.
+        Ici, on vient pour se poser en début de soirée, fêter un anniversaire ou simplement profiter d'une
+        pinte en happy hour dans une ambiance décontractée.
+      </p>
+
+      <div class="about-grid">
+        <div class="card">
+          <p>
+            Musique, verres qui s'entrechoquent, lumières tamisées : la salle est petite mais rapidement remplie,
+            ce qui crée l'atmosphère conviviale qui fait la réputation du lieu. La carte propose des
+            <strong>cocktails créatifs</strong>, une sélection de <strong>bières pression</strong> et quelques
+            classiques indémodables.
+          </p>
+          <p style="margin-top:0.9rem;">
+            L'équipe accueille volontiers les groupes pour des <strong>anniversaires, afterworks, EVJF/EVG</strong>
+            ou simples retrouvailles. Selon les soirs, le bar peut se transformer en véritable piste de danse
+            une fois les tables dégagées.
+          </p>
+          <div class="info-row">
+            <div class="info-block">
+              <h3>Ambiance</h3>
+              <p>Chaleureuse, festive & LGBTQ+ friendly, idéale pour commencer — et finir — la soirée.</p>
+            </div>
+            <div class="info-block">
+              <h3>Capacité</h3>
+              <p>Petit bar cosy, parfait pour des groupes jusqu'à ~30 personnes en mode soirée.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="info-block">
+            <h3>Horaires d'ouverture</h3>
+            <ul class="hours-list">
+              <li><span class="hours-day">Lundi</span><span class="hours-open">Fermé</span></li>
+              <li><span class="hours-day">Mardi</span><span class="hours-open">18h00 – 02h00</span></li>
+              <li><span class="hours-day">Mercredi</span><span class="hours-open">18h00 – 02h00</span></li>
+              <li><span class="hours-day">Jeudi</span><span class="hours-open">18h00 – 02h00</span></li>
+              <li><span class="hours-day">Vendredi</span><span class="hours-open">18h00 – 02h00</span></li>
+              <li><span class="hours-day">Samedi</span><span class="hours-open">18h00 – 02h00</span></li>
+              <li><span class="hours-day">Dimanche</span><span class="hours-open">Fermé</span></li>
+            </ul>
+            <p class="highlight">Happy hour sur les pintes & cocktails en début de soirée.</p>
+          </div>
+          <div class="info-block" style="margin-top:0.9rem;">
+            <h3>Adresse</h3>
+            <p>
+              L'Objectif Lune<br>
+              19 Rue de la Roquette<br>
+              75011 Paris — Métro Bastille
+            </p>
+            <p style="margin-top:0.5rem; font-size:0.85rem; color:var(--muted);">
+              <strong>Accès :</strong> Métro Bastille (lignes 1, 5, 8). Quartier animé, bars & restaurants tout autour.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu" aria-labelledby="menu-title">
+      <div class="section-kicker">Carte</div>
+      <h2 id="menu-title" class="section-title">Cocktails maison, bières pression & compagnie.</h2>
+      <p class="section-subtitle">
+        La carte évolue selon les saisons et l'inspiration de l'équipe. Voici un aperçu de ce que vous pourrez
+        retrouver au comptoir. Les tarifs exacts peuvent varier, retrouvez les infos à jour sur place.
+      </p>
+
+      <div class="menu-grid">
+        <div class="card">
+          <div class="menu-section-title">Cocktails maison</div>
+          <ul class="menu-items">
+            <li class="menu-item">
+              <div class="menu-item-main">
+                <div class="menu-item-name">Moonrise Spritz</div>
+                <div class="menu-item-desc">Apérol revisité, mousseux, citron & sirop maison, pour un décollage en douceur.</div>
+              </div>
+              <div class="menu-item-price">≈ 8–10 €</div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-main">
+                <div class="menu-item-name">Cosmic Mule</div>
+                <div class="menu-item-desc">Vodka, gingembre, citron vert & touche de cassis, servi bien frais.</div>
+              </div>
+              <div class="menu-item-price">≈ 8–10 €</div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-main">
+                <div class="menu-item-name">Lune Rouge</div>
+                <div class="menu-item-desc">Rhum, fruits rouges, citron & épices, pour les soirées qui s'étirent.</div>
+              </div>
+              <div class="menu-item-price">≈ 8–11 €</div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-main">
+                <div class="menu-item-name">Mocktail Néon (sans alcool)</div>
+                <div class="menu-item-desc">Cranberry, agrumes & ginger beer, ultra frais, zéro alcool.</div>
+              </div>
+              <div class="menu-item-price">≈ 6–7 €</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="menu-section-title">Bières, vins & grignotages</div>
+          <ul class="menu-items">
+            <li class="menu-item">
+              <div class="menu-item-main">
+                <div class="menu-item-name">Pintes pression</div>
+                <div class="menu-item-desc">Sélection de bières blondes & ambrées, avec tarifs adoucis en happy hour.</div>
+              </div>
+              <div class="menu-item-price">≈ 5–7 €</div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-main">
+                <div class="menu-item-name">Verres de vin</div>
+                <div class="menu-item-desc">Rouge, blanc, rosé : une petite sélection efficace pour accompagner vos tapas.</div>
+              </div>
+              <div class="menu-item-price">≈ 5 €</div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-main">
+                <div class="menu-item-name">Softs & sans alcool</div>
+                <div class="menu-item-desc">Sodas, jus, eau pétillante & options sans alcool pour les copilotes.</div>
+              </div>
+              <div class="menu-item-price">≈ 3–5 €</div>
+            </li>
+            <li class="menu-item">
+              <div class="menu-item-main">
+                <div class="menu-item-name">Tapas & grignotages</div>
+                <div class="menu-item-desc">Quelques planches & snacks à partager selon l'inspiration du moment.</div>
+              </div>
+              <div class="menu-item-price">Selon ardoise</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section id="events" aria-labelledby="events-title">
+      <div class="section-kicker">Événements</div>
+      <h2 id="events-title" class="section-title">Anniversaires, afterworks, EVJF : on s'occupe de tout.</h2>
+      <p class="section-subtitle">
+        L'Objectif Lune accueille régulièrement des groupes pour fêter les petites et grandes occasions.
+        Privatisez une partie du bar, profitez des offres de groupe et laissez l'équipe gérer le reste.
+      </p>
+
+      <div class="events-grid">
+        <div class="card">
+          <span class="event-pill">🎉 Vos soirées à la Bastille</span>
+          <ul class="event-list">
+            <li>
+              <strong>Anniversaires & soirées privées</strong><br>
+              Réservez pour un groupe et profitez d'un espace dédié, d'une ambiance personnalisée et d'une
+              équipe habituée aux grandes tablées.
+            </li>
+            <li>
+              <strong>Afterworks & sorties d'équipe</strong><br>
+              Idéal pour décompresser après le boulot : happy hour, musique, possibilité de venir tôt et de
+              rester jusqu'au bout de la nuit.
+            </li>
+            <li>
+              <strong>EVJF / EVG & pré-soirées</strong><br>
+              Commencez la soirée chez nous avant de continuer en club ou en concert dans le quartier.
+            </li>
+            <li>
+              <strong>Programmation ponctuelle</strong><br>
+              Soirées à thème, playlists spéciales, événements ponctuels annoncés sur Instagram.
+              Suivez le bar pour ne rien rater.
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:0.95rem; margin-bottom:0.4rem;">Comment réserver&nbsp;?</h3>
+          <p style="font-size:0.9rem; color:var(--muted);">
+            Pour toute demande de privatisation ou de réservation de groupe, contactez l'équipe directement :
+          </p>
+          <ul class="event-list" style="margin-top:0.7rem;">
+            <li>
+              <strong>Instagram</strong><br>
+              Envoyez un DM à
+              <a href="https://www.instagram.com/objectif_lune_paris/" target="_blank" rel="noreferrer">@objectif_lune_paris</a>
+              avec votre date, horaire & nombre de personnes.
+            </li>
+            <li>
+              <strong>Sur place</strong><br>
+              Passez au bar en début de soirée pour discuter avec l'équipe et organiser votre événement.
+            </li>
+          </ul>
+          <p style="font-size:0.8rem; color:var(--muted); margin-top:0.7rem;">
+            Les conditions (horaires, minimum de consommation, éventuelle privatisation) dépendent du jour
+            et du nombre de personnes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="section-kicker">Accès & contact</div>
+      <h2 id="contact-title" class="section-title">On se retrouve sur la Lune ?</h2>
+      <p class="section-subtitle">
+        Une question, une réservation de groupe, un anniversaire à organiser&nbsp;? Contactez-nous par Instagram
+        ou passez directement au bar en début de soirée.
+      </p>
+
+      <div class="contact-grid">
+        <div class="card">
+          <div class="contact-row">
+            <div class="contact-label">Adresse</div>
+            <div class="contact-value">
+              L'Objectif Lune<br>
+              19 Rue de la Roquette<br>
+              75011 Paris — Bastille
+            </div>
+          </div>
+
+          <div class="contact-row" style="margin-top:0.75rem;">
+            <div class="contact-label">Instagram</div>
+            <div class="contact-value">
+              <a href="https://www.instagram.com/objectif_lune_paris/" target="_blank" rel="noreferrer">
+                @objectif_lune_paris
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-row" style="margin-top:0.75rem;">
+            <div class="contact-label">Horaires indicatifs</div>
+            <div class="contact-value">
+              Mardi – Samedi : 18h00 – 02h00<br>
+              (Vérifiez nos réseaux pour les adaptations ponctuelles.)
+            </div>
+          </div>
+
+          <div class="map-placeholder">
+            📍 À 2 minutes à pied de la Place de la Bastille.  
+            Ajoutez ici un plan Google Maps ou une capture d'écran de la carte si vous intégrez le site en ligne.
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:0.95rem; margin-bottom:0.5rem;">Formulaire de contact (statique)</h3>
+          <p style="font-size:0.85rem; color:var(--muted); margin-bottom:0.75rem;">
+            Ce formulaire est purement visuel pour l'instant. Vous pourrez le connecter plus tard à un back-end
+            ou à un service de messagerie.
+          </p>
+          <form>
+            <div style="display:flex; flex-direction:column; gap:0.65rem;">
+              <div>
+                <label for="name" style="font-size:0.8rem; color:var(--muted); display:block; margin-bottom:0.15rem;">Nom / Prénom</label>
+                <input id="name" type="text" placeholder="Votre nom"
+                       style="width:100%; padding:0.55rem 0.7rem; border-radius:0.7rem; border:1px solid rgba(255,255,255,0.12); background:rgba(4,5,16,0.9); color:var(--text); font-size:0.9rem;">
+              </div>
+              <div>
+                <label for="email" style="font-size:0.8rem; color:var(--muted); display:block; margin-bottom:0.15rem;">Email</label>
+                <input id="email" type="email" placeholder="vous@example.com"
+                       style="width:100%; padding:0.55rem 0.7rem; border-radius:0.7rem; border:1px solid rgba(255,255,255,0.12); background:rgba(4,5,16,0.9); color:var(--text); font-size:0.9rem;">
+              </div>
+              <div>
+                <label for="message" style="font-size:0.8rem; color:var(--muted); display:block; margin-bottom:0.15rem;">Votre message</label>
+                <textarea id="message" rows="4" placeholder="Date souhaitée, nombre de personnes, type d'événement..."
+                          style="width:100%; padding:0.55rem 0.7rem; border-radius:0.7rem; border:1px solid rgba(255,255,255,0.12); background:rgba(4,5,16,0.9); color:var(--text); font-size:0.9rem; resize:vertical;"></textarea>
+              </div>
+              <button type="button" class="btn btn-primary" style="align-self:flex-start;">
+                Envoyer la demande (maquette)
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© <span id="year"></span> L'Objectif Lune — Paris 11.</div>
+      <div>Site vitrine de démonstration. Adaptation & intégration par vos soins.</div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
